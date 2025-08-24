@@ -4,6 +4,7 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai_tools import SerperDevTool
 from crewai.agents.agent_builder.base_agent import BaseAgent
+from tools import count_letters
 
 
 @CrewBase
@@ -23,7 +24,6 @@ class TranslatorCrew:
         return Task(
             config=self.tasks_config["translate"],
             verbose=True,
-            # agent=self.translator,
         )
 
     @task
@@ -31,8 +31,18 @@ class TranslatorCrew:
         return Task(
             config=self.tasks_config["retranslate"],
             verbose=True,
-            # agent=self.translator,
         )
+
+    @agent
+    def counter(self) -> Agent:
+        return Agent(
+            config=self.agents_config["counter"],
+            tools=[count_letters],
+        )
+
+    @task
+    def count(self) -> Task:
+        return Task(config=self.tasks_config["count"])
 
     @crew
     def crew(self) -> Crew:

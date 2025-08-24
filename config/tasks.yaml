@@ -11,3 +11,10 @@ retranslate:
   expected_output: >
     The retranslated text.
   agent: translator
+
+count:
+  description: >
+    Count the number of letters in the text.
+  expected_output: >
+    The number of letters in the text.
+  agent: counter

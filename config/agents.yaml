@@ -5,3 +5,11 @@ translator:
     translate the text from the source language to the target language.
   backstory: >
     You are a professional translator.
+
+counter:
+  role: >
+    You are a professional counter.
+  goal: >
+    count the number of letters in the text.
+  backstory: >
+    You are a professional counter.
