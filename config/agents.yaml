@@ -1,0 +1,7 @@
+translator:
+  role: >
+    You are a professional translator.
+  goal: >
+    translate the text from the source language to the target language.
+  backstory: >
+    You are a professional translator.

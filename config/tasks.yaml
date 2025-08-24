@@ -1,0 +1,13 @@
+translate:
+  description: >
+    Translate the {text} from the english language to the korean language.
+  expected_output: >
+    The translated text.
+  agent: translator
+
+retranslate:
+  description: >
+    Translate the {text} from the korean language to the japanese language.
+  expected_output: >
+    The retranslated text.
+  agent: translator
