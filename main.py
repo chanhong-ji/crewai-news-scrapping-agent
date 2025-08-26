@@ -4,6 +4,7 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai_tools import SerperDevTool
 from crewai.agents.agent_builder.base_agent import BaseAgent
+from tools import scrape_tool, search_tool
 
 
 @CrewBase
@@ -16,6 +17,7 @@ class NewsReaderAgent:
         return Agent(
             config=self.agents_config["news_hunter_agent"],
             verbose=True,
+            tools=[search_tool, scrape_tool],
         )
 
     @agent
@@ -23,6 +25,7 @@ class NewsReaderAgent:
         return Agent(
             config=self.agents_config["summarizer_agent"],
             verbose=True,
+            tools=[scrape_tool],
         )
 
     @agent
@@ -62,4 +65,12 @@ class NewsReaderAgent:
         )
 
 
-NewsReaderAgent().crew().kickoff()
+result = (
+    NewsReaderAgent()
+    .crew()
+    .kickoff(
+        inputs={
+            "topic": "교통사고",
+        }
+    )
+)
